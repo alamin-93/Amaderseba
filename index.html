@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আমার ওয়েবসাইট</title>
+<style>
+body {margin:0; font-family:Arial, sans-serif; background:white; color:#333; transition:.3s;}
+h2 {color:#023e8a; text-align:center; margin:30px 0 15px;}
+p {line-height:1.6;}
+body.dark {background:#121212; color:#ddd;}
+body.dark header, body.dark footer {background:#000 !important;}
+body.dark .card, body.dark .post, body.dark .review {background:#1e1e1e; color:#ddd;}
+header {background:#0077b6; color:white; padding:15px 30px; display:flex; justify-content:space-between; align-items:center;}
+header h1 {margin:0;}
+nav a {color:white; margin:0 10px; text-decoration:none; font-weight:bold;}
+nav a:hover {text-decoration:underline;}
+.dark-toggle {background:white; color:#0077b6; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; font-weight:bold;}
+.slider {position:relative; overflow:hidden; height:250px;}
+.slides {display:flex; width:300%; animation:slide 12s infinite;}
+.slides img {width:100%; height:250px; object-fit:cover;}
+@keyframes slide {0%{margin-left:0;} 30%{margin-left:0;} 35%{margin-left:-100%;} 65%{margin-left:-100%;} 70%{margin-left:-200%;} 100%{margin-left:-200%;}}
+section {padding:40px;}
+.service-box {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;}
+.card {background:white; padding:20px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2); text-align:center; transition:.3s;}
+.card:hover {transform:scale(1.05);}
+.blog-posts {display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;}
+.post {border:1px solid #ddd; padding:15px; border-radius:8px; background:white;}
+.review {margin:20px auto; max-width:500px; padding:20px; background:white; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2);}
+.contact form {max-width:500px; margin:auto; display:flex; flex-direction:column;}
+.contact input, .contact textarea {padding:10px; margin:10px 0; border:1px solid #ccc; border-radius:5px;}
+.contact button {background:#0077b6; color:white; padding:12px; border:none; border-radius:5px; cursor:pointer; font-size:16px;}
+.contact button:hover {background:#023e8a;}
+footer {background:#023e8a; color:white; text-align:center; padding:20px;}
+.social a {color:white; margin:0 10px; text-decoration:none;}
+.modal {display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:flex; justify-content:center; align-items:center;}
+.modal-content {background:white; padding:20px; border-radius:10px; width:300px; text-align:center; position:relative;}
+.modal-content h3 {margin-bottom:15px;}
+.modal-content input {width:90%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:5px;}
+.modal-content button {width:100%; padding:10px; background:#0077b6; color:white; border:none; border-radius:5px; margin-top:10px; cursor:pointer;}
+.close-btn {position:absolute; top:10px; right:10px; cursor:pointer; font-weight:bold; font-size:20px;}
+</style>
+</head>
+<body>
+<header>
+<h1>আমার ওয়েবসাইট</h1>
+<nav>
+<a href="#">হোম</a>
+<a href="#services">সেবা</a>
+<a href="#blog">ব্লগ</a>
+<a href="#contact">যোগাযোগ</a>
+<a href="javascript:void(0)" onclick="openModal('login')">লগইন</a>
+<a href="javascript:void(0)" onclick="openModal('register')">রেজিস্টার</a>
+</nav>
+<button class="dark-toggle" onclick="toggleDark()">🌙 Dark</button>
+</header>
+
+<section class="slider">
+<div class="slides">
+<img src="https://picsum.photos/id/1015/1200/400" alt="">
+<img src="https://picsum.photos/id/1016/1200/400" alt="">
+<img src="https://picsum.photos/id/1018/1200/400" alt="">
+</div>
+</section>
+
+<section id="services">
+<h2>আমাদের সেবা</h2>
+<div class="service-box">
+<div class="card"><h3>ওয়েব ডেভেলপমেন্ট</h3><p>স্ট্যাটিক ও ডাইনামিক সাইট।</p></div>
+<div class="card"><h3>গ্রাফিক ডিজাইন</h3><p>লোগো, ব্যানার, পোস্টার।</p></div>
+<div class="card"><h3>ডিজিটাল মার্কেটিং</h3><p>SEO & সোশ্যাল মিডিয়া।</p></div>
+</div>
+</section>
+
+<section id="blog">
+<h2>ব্লগ</h2>
+<div class="blog-posts">
+<div class="post"><h3>প্রথম পোস্ট</h3><p>ডেমো লেখা।</p></div>
+<div class="post"><h3>দ্বিতীয় পোস্ট</h3><p>ডেমো লেখা।</p></div>
+<div class="post"><h3>তৃতীয় পোস্ট</h3><p>ডেমো লেখা।</p></div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>যোগাযোগ করুন</h2>
+<form>
+<input type="text" placeholder="নাম" required>
+<input type="email" placeholder="ইমেইল" required>
+<textarea placeholder="বার্তা"></textarea>
+<button type="submit">পাঠান</button>
+</form>
+</section>
+
+<footer>
+<p>© ২০২৫ আমার ওয়েবসাইট</p>
+<div class="social">
+<a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">Instagram</a>
+</div>
+</footer>
+
+<!-- Modals -->
+<div id="loginModal" class="modal">
+<div class="modal-content">
+<span class="close-btn" onclick="closeModal('login')">&times;</span>
+<h3>লগইন</h3>
+<form action="login.php" method="POST">
+<input type="email" name="email" placeholder="ইমেইল" required>
+<input type="password" name="password" placeholder="পাসওয়ার্ড" required>
+<button type="submit" name="login">লগইন</button>
+</form>
+</div>
+</div>
+
+<div id="registerModal" class="modal">
+<div class="modal-content">
+<span class="close-btn" onclick="closeModal('register')">&times;</span>
+<h3>রেজিস্টার</h3>
+<form action="register.php" method="POST">
+<input type="text" name="name" placeholder="নাম" required>
+<input type="email" name="email" placeholder="ইমেইল" required>
+<input type="password" name="password" placeholder="পাসওয়ার্ড" required>
+<button type="submit" name="register">রেজিস্টার</button>
+</form>
+</div>
+</div>
+
+<script>
+function toggleDark(){document.body.classList.toggle("dark");}
+function openModal(type){document.getElementById(type+"Modal").style.display="flex";}
+function closeModal(type){document.getElementById(type+"Modal").style.display="none";}
+</script>
+</body>
+</html>
